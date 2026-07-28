@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Explore approximate asteroid trajectories using JPL orbital data."
+    />
+    <title>Orbit Atlas — Asteroid Explorer</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <div id="space-canvas" class="space-canvas" aria-label="Interactive 3D solar system visualization"></div>
+      <div class="vignette"></div>
+
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Orbit Atlas home">
+          <span class="brand-mark"><i></i></span>
+          <span>ORBIT ATLAS</span>
+          <small>JPL DATA STUDY</small>
+        </a>
+        <div class="reference">
+          <span class="status-dot"></span>
+          <span>REFERENCE FRAME</span>
+          <strong>HELIOCENTRIC · ECLIPTIC J2000</strong>
+        </div>
+      </header>
+
+      <aside class="catalog" aria-label="Asteroid catalog">
+        <p class="eyebrow">SELECT OBJECT</p>
+        <div id="asteroid-list" class="asteroid-list"></div>
+      </aside>
+
+      <section class="object-card" aria-live="polite">
+        <div class="card-heading">
+          <div>
+            <p class="eyebrow">TRACKING</p>
+            <h1 id="object-name">1 Ceres</h1>
+          </div>
+          <span id="object-class" class="object-class">Main belt</span>
+        </div>
+        <div class="metrics">
+          <div><span>SEMIMAJOR AXIS</span><strong id="metric-a"></strong></div>
+          <div><span>ECCENTRICITY</span><strong id="metric-e"></strong></div>
+          <div><span>INCLINATION</span><strong id="metric-i"></strong></div>
+          <div><span>DIAMETER</span><strong id="metric-d"></strong></div>
+        </div>
+        <div class="method-note">
+          <span>MODEL</span>
+          <p>Two-body Kepler propagation from JPL SBDB osculating elements.</p>
+        </div>
+      </section>
+
+      <div class="view-controls">
+        <button id="planet-toggle" class="view-button active" type="button">
+          <span class="orbit-icon"></span> Planet orbits
+        </button>
+        <button id="top-view" class="view-button" type="button">
+          <span class="top-icon">⊙</span> Top view
+        </button>
+      </div>
+
+      <footer class="timeline-panel">
+        <button id="play" class="play-button" type="button" aria-label="Pause animation">Ⅱ</button>
+        <div class="date-block">
+          <span>SIMULATION DATE · TDB APPROX.</span>
+          <strong id="date-label"></strong>
+        </div>
+        <div class="slider-wrap">
+          <span>JUN 2025</span>
+          <input id="timeline" type="range" min="-365" max="730" value="49" aria-label="Simulation date" />
+          <span>JUN 2028</span>
+        </div>
+        <div class="speed-control">
+          <span>SPEED</span>
+          <button data-speed="0.08" type="button">1×</button>
+          <button class="active" data-speed="0.28" type="button">4×</button>
+          <button data-speed="0.8" type="button">12×</button>
+        </div>
+        <div class="epoch-note">
+          <span>JPL EPOCH</span>
+          <strong>JD 2461200.5</strong>
+        </div>
+      </footer>
+
+      <div id="loading" class="loading">
+        <span class="loader-orbit"><i></i></span>
+        <p>CALCULATING ORBITS</p>
+      </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>

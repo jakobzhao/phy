@@ -2,6 +2,8 @@
 
 A minimal interactive asteroid trajectory explorer.
 
+**Live review:** https://jakobzhao.github.io/phy/
+
 The browser renders the solar system with Three.js and propagates each selected
 asteroid from JPL Small-Body Database osculating elements using a simplified
 two-body Kepler model.
